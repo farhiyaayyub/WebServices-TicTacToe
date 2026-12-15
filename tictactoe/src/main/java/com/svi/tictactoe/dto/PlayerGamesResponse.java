@@ -7,9 +7,9 @@ import java.util.List;
 @JsonbPropertyOrder({"list", "page", "size", "total", "msg"})
 public class PlayerGamesResponse {
     private List<GameIdResponse> list = new ArrayList<>();
-    private int page;
-    private int size;
-    private int total;
+    private Integer page;
+    private Integer size;
+    private Integer total;
     private String msg;
 
     public PlayerGamesResponse() {
@@ -23,27 +23,27 @@ public class PlayerGamesResponse {
         this.list = list;
     }
 
-    public int getPage() {
+    public Integer getPage() {
         return page;
     }
 
-    public void setPage(int page) {
+    public void setPage(Integer page) {
         this.page = page;
     }
 
-    public int getSize() {
+    public Integer getSize() {
         return size;
     }
 
-    public void setSize(int size) {
+    public void setSize(Integer size) {
         this.size = size;
     }
 
-    public int getTotal() {
+    public Integer getTotal() {
         return total;
     }
 
-    public void setTotal(int total) {
+    public void setTotal(Integer total) {
         this.total = total;
     }
 

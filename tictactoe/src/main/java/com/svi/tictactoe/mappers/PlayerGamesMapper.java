@@ -13,8 +13,8 @@ public class PlayerGamesMapper {
         return new GameIdResponse(gameId);
     }
 
-    public PlayerGamesResponse toPlayerGamesResponse(List<String> gameIds, int page, int size,
-                                                     int total, String msg) {
+    public PlayerGamesResponse toPlayerGamesResponse(List<String> gameIds, Integer page, Integer size,
+                                                     Integer total, String msg) {
         PlayerGamesResponse response = new PlayerGamesResponse();
         for (String gameId : gameIds) {
             response.getList().add(toGameIdResponse(gameId));

@@ -29,8 +29,4 @@ public class RecordsPathListener implements ServletContextListener {
         recordsConfig.setRecordsPath(recordsPath);
         LOGGER.info("Tic Tac Toe records folder: " + recordsPath);
     }
-
-    @Override
-    public void contextDestroyed(ServletContextEvent event) {
-    }
 }

@@ -24,8 +24,8 @@ $env:JAVA_HOME = "C:\Program Files\Java\jdk-1.8"
 | Item     | Value                              |
 |----------|------------------------------------|
 | Port     | **8081** (the game frontend uses 8080) |
-| Base URL | `http://localhost:8081/api/v1`     |
-| Health   | `http://localhost:8081/api/v1/health` |
+| Base URL | `http://localhost:8081/rest`       |
+| Health   | `http://localhost:8081/rest/health` |
 
 The port is set in `pom.xml` (`payara-micro-maven-plugin` → `commandLineOptions` → `--port 8081`).
 
@@ -50,12 +50,12 @@ All files are UTF-8 text. Files are only ever appended to, never overwritten.
 **`records/<gameid>.txt`**: one move per line, comma-delimited:
 
 ```
-gameid,playerid,playerName,symbol,location,datesave
+gameid,playerid,symbol,location,datesave
 ```
 
 ```
-e35f5f93-51f7-4854-af72-fccc6f13bb55,5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90,Alice,X,4,2021-11-11 01:00:00
-e35f5f93-51f7-4854-af72-fccc6f13bb55,b7e2d9c4-3f1a-4e8b-a6d5-90c3f2e1a4b7,Bob,O,0,2021-11-11 01:00:05
+e35f5f93-51f7-4854-af72-fccc6f13bb55,5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90,X,4,2021-11-11 01:00:00
+e35f5f93-51f7-4854-af72-fccc6f13bb55,b7e2d9c4-3f1a-4e8b-a6d5-90c3f2e1a4b7,O,0,2021-11-11 01:00:05
 ```
 
 **`records/<playerid>.txt`**: one game ID per line. A game is written only once, however many moves
@@ -70,7 +70,6 @@ e35f5f93-51f7-4854-af72-fccc6f13bb55
 |------------|--------|------|
 | gameid     | text   | UUID (stored lower-case) |
 | playerid   | text   | UUID (stored lower-case) |
-| playerName | text   | required, trimmed, 1–20 characters, no comma or line break |
 | symbol     | text   | `X` or `O` |
 | location   | number | 0–8 |
 | datesave   | text   | exactly `yyyy-MM-dd HH:mm:ss`, must be a real date |
@@ -81,18 +80,18 @@ Every response is JSON and has a `msg` field.
 
 | Method | Path | Purpose |
 |--------|------|---------|
-| GET  | `/api/v1/health` | Health check |
-| POST | `/api/v1/games/save` | Save one move |
-| GET  | `/api/v1/games/{gameid}` | Moves of a game, sorted by datesave ascending |
-| GET  | `/api/v1/players/{playerid}/games` | Games of a player (optional `page`, `size`) |
+| GET  | `/rest/health` | Health check |
+| POST | `/rest/game/save` | Save one move |
+| GET  | `/rest/game/{gameid}` | Moves of a game, sorted by datesave ascending |
+| GET  | `/rest/player/{playerid}/games` | Games of a player (optional `page`, `size`) |
 
-### GET /api/v1/health
+### GET /rest/health
 
 ```
 200 {"msg":"OK"}
 ```
 
-### POST /api/v1/games/save
+### POST /rest/game/save
 
 Headers: `Content-Type: application/json`, `Accept: application/json`
 
@@ -100,7 +99,6 @@ Headers: `Content-Type: application/json`, `Accept: application/json`
 {
   "gameid": "e35f5f93-51f7-4854-af72-fccc6f13bb55",
   "playerid": "5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90",
-  "playerName": "Alice",
   "symbol": "X",
   "location": 4,
   "datesave": "2021-11-11 01:00:00"
@@ -110,12 +108,12 @@ Headers: `Content-Type: application/json`, `Accept: application/json`
 | Code | Body | When |
 |------|------|------|
 | 200 | `{"msg":"Record saved."}` | saved |
-| 400 | `{"msg":"Record could not be saved."}` | body missing or not JSON, field missing/blank, bad UUID, symbol not X/O, location not 0–8, bad date, bad playerName, **cell already taken in that game** |
+| 400 | `{"msg":"Record could not be saved."}` | body missing or not JSON, field missing/blank, bad UUID, symbol not X/O, location not 0–8, bad date, **cell already taken in that game** |
 | 500 | `{"msg":"The server ran into an unexpected exception."}` | e.g. a file could not be written |
 
 Turn order is **not** checked (the frontend enforces it); otherwise one failed save would block every later move.
 
-### GET /api/v1/games/{gameid}
+### GET /rest/game/{gameid}
 
 ```json
 {
@@ -123,7 +121,6 @@ Turn order is **not** checked (the frontend enforces it); otherwise one failed s
     {
       "gameid": "e35f5f93-51f7-4854-af72-fccc6f13bb55",
       "playerid": "5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90",
-      "playerName": "Alice",
       "symbol": "X",
       "location": 4,
       "datesave": "2021-11-11 01:00:00"
@@ -139,14 +136,7 @@ Turn order is **not** checked (the frontend enforces it); otherwise one failed s
 | 404 | `{"msg":"Record not found."}` | no such game file (also if deleted while running, or the ID is not a UUID) |
 | 500 | `{"msg":"The server ran into an unexpected exception."}` | unexpected error |
 
-### GET /api/v1/players/{playerid}/games
-
-Optional query parameters: `page` (default 1) and `size` (default 10). With neither, all games are
-returned (`page` 1, `size` = total).
-
-```
-GET /api/v1/players/5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90/games?page=1&size=10
-```
+### GET /rest/player/{playerid}/games
 
 ```json
 {
@@ -154,11 +144,15 @@ GET /api/v1/players/5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90/games?page=1&size=10
     { "gameid": "e35f5f93-51f7-4854-af72-fccc6f13bb55" },
     { "gameid": "0c6a4e2b-7d9f-4b1e-8a3c-5f2e9d7b6a14" }
   ],
-  "page": 1,
-  "size": 10,
-  "total": 2,
   "msg": "Records found."
 }
+```
+
+Pagination is optional. With `page` (default 1) and/or `size` (default 10), only that page is
+returned, and the body also has `page`, `size` and `total`:
+
+```
+GET /rest/player/5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90/games?page=1&size=10
 ```
 
 | Code | Body | When |
@@ -188,14 +182,16 @@ written twice to a player file.
 
 ## Postman
 
-Import `postman/tictactoe.postman_collection.json` and run it with the Collection Runner (in order).
+The collection is in `postman/Tic Tac Toe Web Service/` (Postman folder format, one YAML file per
+request). Open the repository folder in Postman, then run the collection with the Collection Runner
+(in order).
 It covers every endpoint and the error cases; each run uses fresh UUIDs.
 
 ## Package structure
 
 ```
 com.svi.tictactoe
-├── config        TicTacToeApplication (@ApplicationPath "api"), RecordsPathListener (@WebListener),
+├── config        TicTacToeApplication (@ApplicationPath "rest"), RecordsPathListener (@WebListener),
 │                 RecordsConfig (records folder holder), CorsFilter
 ├── constants     ApiPaths (URL segments), AppConstants (file format, limits, CORS)
 ├── controller    HealthController, GameController, PlayerController (no logic, only call services)

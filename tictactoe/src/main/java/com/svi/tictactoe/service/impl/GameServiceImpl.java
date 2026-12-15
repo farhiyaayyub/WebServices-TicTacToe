@@ -90,9 +90,6 @@ public class GameServiceImpl implements GameService {
         if (!ValidationUtils.isValidUuid(request.getPlayerid())) {
             throw new InvalidRecordException("playerid is not a valid UUID.");
         }
-        if (!ValidationUtils.isValidPlayerName(request.getPlayerName())) {
-            throw new InvalidRecordException("playerName must be 1-20 characters with no comma or line break.");
-        }
         Symbol symbol = Symbol.fromValue(request.getSymbol());
         if (symbol == null) {
             throw new InvalidRecordException("symbol must be X or O.");
@@ -106,7 +103,7 @@ public class GameServiceImpl implements GameService {
         }
         return new Move(ValidationUtils.normalizeUuid(request.getGameid()),
                 ValidationUtils.normalizeUuid(request.getPlayerid()),
-                request.getPlayerName().trim(), symbol, request.getLocation(), dateSave);
+                symbol, request.getLocation(), dateSave);
     }
 
     private void ensureCellIsFree(Move move) {

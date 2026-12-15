@@ -1,6 +1,6 @@
 $kind: http-request
 name: Pagination size=0 -> 400
-url: "{{baseUrl}}/players/{{playerXId}}/games?size=0"
+url: "{{baseUrl}}/player/{{playerXId}}/games?size=0"
 method: GET
 queryParams:
   size: "0"

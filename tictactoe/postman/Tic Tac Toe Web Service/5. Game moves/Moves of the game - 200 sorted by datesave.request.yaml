@@ -1,6 +1,6 @@
 $kind: http-request
 name: Moves of the game -> 200 sorted by datesave
-url: "{{baseUrl}}/games/{{gameId}}"
+url: "{{baseUrl}}/game/{{gameId}}"
 method: GET
 headers:
   Accept: application/json
@@ -18,10 +18,9 @@ scripts:
       });
       pm.test('Each move has all fields, location is a number', function () {
           body.list.forEach(function (m) {
-              pm.expect(m).to.have.all.keys('gameid', 'playerid', 'playerName', 'symbol', 'location', 'datesave');
+              pm.expect(m).to.have.all.keys('gameid', 'playerid', 'symbol', 'location', 'datesave');
               pm.expect(m.location).to.be.a('number');
           });
-          pm.expect(body.list[0].playerName).to.eql('Alice');
       });
     language: text/javascript
 order: 1000

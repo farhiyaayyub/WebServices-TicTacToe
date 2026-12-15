@@ -9,7 +9,7 @@ public final class AppConstants {
 
     public static final String FILE_EXTENSION = ".txt";
     public static final String DELIMITER = ",";
-    public static final int MOVE_FIELD_COUNT = 6;
+    public static final int MOVE_FIELD_COUNT = 5;
 
     public static final String DATE_PATTERN = "uuuu-MM-dd HH:mm:ss";
 
@@ -17,11 +17,6 @@ public final class AppConstants {
             "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$";
     public static final int MIN_LOCATION = 0;
     public static final int MAX_LOCATION = 8;
-    public static final int PLAYER_NAME_MIN_LENGTH = 1;
-    public static final int PLAYER_NAME_MAX_LENGTH = 20;
-    public static final String COMMA = ",";
-    public static final String LINE_FEED = "\n";
-    public static final String CARRIAGE_RETURN = "\r";
 
     public static final int DEFAULT_PAGE = 1;
     public static final int DEFAULT_SIZE = 10;

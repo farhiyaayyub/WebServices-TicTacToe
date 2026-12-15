@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{baseUrl}}/games/save"
+url: "{{baseUrl}}/game/save"
 method: POST
 headers:
   Content-Type: application/json
@@ -8,7 +8,6 @@ body:
   content: |-
     {
       "gameid": "{{gameId}}",
-      "playerName": "Alice",
       "symbol": "X",
       "location": 1,
       "datesave": "2021-11-11 01:00:30"

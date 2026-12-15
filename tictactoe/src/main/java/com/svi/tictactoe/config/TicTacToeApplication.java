@@ -5,6 +5,6 @@ import com.svi.tictactoe.constants.ApiPaths;
 import javax.ws.rs.ApplicationPath;
 import javax.ws.rs.core.Application;
 
-@ApplicationPath(ApiPaths.API)
+@ApplicationPath(ApiPaths.REST)
 public class TicTacToeApplication extends Application {
 }

@@ -2,11 +2,10 @@ package com.svi.tictactoe.dto;
 
 import javax.json.bind.annotation.JsonbPropertyOrder;
 
-@JsonbPropertyOrder({"gameid", "playerid", "playerName", "symbol", "location", "datesave"})
+@JsonbPropertyOrder({"gameid", "playerid", "symbol", "location", "datesave"})
 public class MoveResponse {
     private String gameid;
     private String playerid;
-    private String playerName;
     private String symbol;
     private int location;
     private String datesave;
@@ -28,14 +27,6 @@ public class MoveResponse {
 
     public void setPlayerid(String playerid) {
         this.playerid = playerid;
-    }
-
-    public String getPlayerName() {
-        return playerName;
-    }
-
-    public void setPlayerName(String playerName) {
-        this.playerName = playerName;
     }
 
     public String getSymbol() {

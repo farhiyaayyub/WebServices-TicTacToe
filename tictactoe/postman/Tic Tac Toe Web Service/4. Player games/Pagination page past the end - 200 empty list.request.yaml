@@ -1,6 +1,6 @@
 $kind: http-request
 name: Pagination page past the end -> 200 empty list
-url: "{{baseUrl}}/players/{{playerXId}}/games?page=2&size=1"
+url: "{{baseUrl}}/player/{{playerXId}}/games?page=2&size=1"
 method: GET
 queryParams:
   page: "2"

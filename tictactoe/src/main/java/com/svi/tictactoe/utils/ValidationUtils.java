@@ -24,16 +24,4 @@ public final class ValidationUtils {
                 && location >= AppConstants.MIN_LOCATION
                 && location <= AppConstants.MAX_LOCATION;
     }
-
-    public static boolean isValidPlayerName(String name) {
-        if (name == null
-                || name.contains(AppConstants.COMMA)
-                || name.contains(AppConstants.LINE_FEED)
-                || name.contains(AppConstants.CARRIAGE_RETURN)) {
-            return false;
-        }
-        int length = name.trim().length();
-        return length >= AppConstants.PLAYER_NAME_MIN_LENGTH
-                && length <= AppConstants.PLAYER_NAME_MAX_LENGTH;
-    }
 }

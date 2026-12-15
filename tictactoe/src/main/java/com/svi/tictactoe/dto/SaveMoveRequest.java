@@ -11,9 +11,6 @@ public class SaveMoveRequest {
     private String playerid;
 
     @NotBlank
-    private String playerName;
-
-    @NotBlank
     private String symbol;
 
     @NotNull
@@ -39,14 +36,6 @@ public class SaveMoveRequest {
 
     public void setPlayerid(String playerid) {
         this.playerid = playerid;
-    }
-
-    public String getPlayerName() {
-        return playerName;
-    }
-
-    public void setPlayerName(String playerName) {
-        this.playerName = playerName;
     }
 
     public String getSymbol() {

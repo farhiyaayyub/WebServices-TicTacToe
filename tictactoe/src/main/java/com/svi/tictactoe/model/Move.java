@@ -7,7 +7,6 @@ import java.time.LocalDateTime;
 public class Move {
     private String gameId;
     private String playerId;
-    private String playerName;
     private Symbol symbol;
     private int location;
     private LocalDateTime dateSave;
@@ -15,11 +14,10 @@ public class Move {
     public Move() {
     }
 
-    public Move(String gameId, String playerId, String playerName, Symbol symbol,
-                int location, LocalDateTime dateSave) {
+    public Move(String gameId, String playerId, Symbol symbol, int location,
+                LocalDateTime dateSave) {
         this.gameId = gameId;
         this.playerId = playerId;
-        this.playerName = playerName;
         this.symbol = symbol;
         this.location = location;
         this.dateSave = dateSave;
@@ -39,14 +37,6 @@ public class Move {
 
     public void setPlayerId(String playerId) {
         this.playerId = playerId;
-    }
-
-    public String getPlayerName() {
-        return playerName;
-    }
-
-    public void setPlayerName(String playerName) {
-        this.playerName = playerName;
     }
 
     public Symbol getSymbol() {

@@ -14,7 +14,7 @@ import javax.ws.rs.QueryParam;
 import javax.ws.rs.core.MediaType;
 
 @RequestScoped
-@Path(ApiPaths.V1_PLAYERS)
+@Path(ApiPaths.PLAYER)
 @Produces(MediaType.APPLICATION_JSON)
 public class PlayerController {
     @Inject

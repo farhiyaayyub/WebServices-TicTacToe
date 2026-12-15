@@ -1,6 +1,6 @@
 $kind: http-request
 name: All games of player X -> 200 (game listed once)
-url: "{{baseUrl}}/players/{{playerXId}}/games"
+url: "{{baseUrl}}/player/{{playerXId}}/games"
 method: GET
 headers:
   Accept: application/json
@@ -13,9 +13,10 @@ scripts:
           pm.expect(body.msg).to.eql('Records found.');
       });
       pm.test('Game listed once although player X made 2 moves', function () {
-          pm.expect(body.total).to.eql(1);
           pm.expect(body.list).to.eql([{ gameid: pm.collectionVariables.get('gameId') }]);
-          pm.expect(body.page).to.eql(1);
+      });
+      pm.test('Body has only list and msg, as in the spec', function () {
+          pm.expect(body).to.have.all.keys('list', 'msg');
       });
     language: text/javascript
 order: 1000

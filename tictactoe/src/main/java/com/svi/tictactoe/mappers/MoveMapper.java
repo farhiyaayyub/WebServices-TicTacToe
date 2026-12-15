@@ -15,7 +15,6 @@ public class MoveMapper {
         MoveResponse response = new MoveResponse();
         response.setGameid(move.getGameId());
         response.setPlayerid(move.getPlayerId());
-        response.setPlayerName(move.getPlayerName());
         response.setSymbol(move.getSymbol().name());
         response.setLocation(move.getLocation());
         response.setDatesave(DateUtils.format(move.getDateSave()));

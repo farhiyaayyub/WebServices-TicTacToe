@@ -35,25 +35,22 @@ public class PlayerServiceImpl implements PlayerService {
 
         List<String> gameIds = new ArrayList<>(new LinkedHashSet<>(
                 playerRepository.findGameIds(ValidationUtils.normalizeUuid(playerId))));
-        int total = gameIds.size();
+        String msg = ErrorMessage.RECORDS_FOUND.getMessage();
 
-        List<String> pageIds;
-        if (paginated) {
-            long from = (long) (pageNumber - 1) * pageSize;
-            if (from >= total) {
-                pageIds = new ArrayList<>();
-            } else {
-                int to = (int) Math.min(from + pageSize, total);
-                pageIds = gameIds.subList((int) from, to);
-            }
-        } else {
-            pageIds = gameIds;
-            pageNumber = AppConstants.DEFAULT_PAGE;
-            pageSize = total;
+        if (!paginated) {
+            return playerGamesMapper.toPlayerGamesResponse(gameIds, null, null, null, msg);
         }
 
-        return playerGamesMapper.toPlayerGamesResponse(pageIds, pageNumber, pageSize, total,
-                ErrorMessage.RECORDS_FOUND.getMessage());
+        int total = gameIds.size();
+        long from = (long) (pageNumber - 1) * pageSize;
+        List<String> pageIds;
+        if (from >= total) {
+            pageIds = new ArrayList<>();
+        } else {
+            int to = (int) Math.min(from + pageSize, total);
+            pageIds = gameIds.subList((int) from, to);
+        }
+        return playerGamesMapper.toPlayerGamesResponse(pageIds, pageNumber, pageSize, total, msg);
     }
 
     private int parsePositive(String value, int defaultValue) {

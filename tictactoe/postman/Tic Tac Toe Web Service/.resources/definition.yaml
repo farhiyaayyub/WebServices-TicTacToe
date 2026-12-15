@@ -1,7 +1,7 @@
 $kind: collection
 description: "Every endpoint of the Tic Tac Toe web service plus error cases. Run the folders in order (Collection Runner): '2. Save a move' creates fresh UUIDs, which the later folders use."
 variables:
-  baseUrl: http://localhost:8081/api/v1
+  baseUrl: http://localhost:8081/rest
   gameId: ""
   playerXId: ""
   playerOId: ""
