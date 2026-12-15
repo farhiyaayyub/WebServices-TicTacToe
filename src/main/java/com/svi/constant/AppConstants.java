@@ -7,7 +7,7 @@ public final class AppConstants {
     public static final String RECORDS_PATH_PROPERTY = "tictactoe.records.path";
     public static final String RECORDS_PATH_ENV = "TICTACTOE_RECORDS_PATH";
     public static final String RECORDS_PATH_PARAM = "records.path";
-    public static final String DEFAULT_RECORDS_PATH = "${user.home}/tictactoe/records";
+    public static final String DEFAULT_RECORDS_PATH = "${user.home}/tictactoe-webservice/records";
 
     public static final String CORS_ORIGINS_PROPERTY = "tictactoe.cors.allowed-origins";
     public static final String CORS_ORIGINS_ENV = "TICTACTOE_CORS_ALLOWED_ORIGINS";

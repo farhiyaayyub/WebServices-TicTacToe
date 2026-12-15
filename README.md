@@ -83,7 +83,7 @@ Nothing machine-specific is hard-coded in Java. Every setting is read once at st
 
 | Setting | System property | Environment variable | web.xml param | Default |
 |---------|-----------------|----------------------|---------------|---------|
-| Records folder | `tictactoe.records.path` | `TICTACTOE_RECORDS_PATH` | `records.path` | `${user.home}/tictactoe/records` |
+| Records folder | `tictactoe.records.path` | `TICTACTOE_RECORDS_PATH` | `records.path` | `${user.home}/tictactoe-webservice/records` |
 | Allowed CORS origins (comma-separated) | `tictactoe.cors.allowed-origins` | `TICTACTOE_CORS_ALLOWED_ORIGINS` | `cors.allowed-origins` | none |
 
 `${name}` in a value is replaced by the system property or environment variable of that name.
