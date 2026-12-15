@@ -14,17 +14,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Low-level flat-file helpers (UTF-8). Only repositories and the startup listener call these.
- */
 public final class FileUtils {
-
     private FileUtils() {
     }
 
-    /**
-     * Creates the folder (and any parents) if it does not exist yet.
-     */
     public static void createDirectories(Path folder) {
         try {
             Files.createDirectories(folder);
@@ -33,11 +26,6 @@ public final class FileUtils {
         }
     }
 
-    /**
-     * Reads all non-blank lines of a file.
-     *
-     * @throws RecordNotFoundException if the file does not exist (also when it was deleted while running)
-     */
     public static List<String> readLines(Path file) {
         List<String> lines;
         try {
@@ -56,10 +44,6 @@ public final class FileUtils {
         return result;
     }
 
-    /**
-     * Appends one line to a file, creating the file (and the folder, if it was deleted) when missing.
-     * Never overwrites existing content.
-     */
     public static void appendLine(Path file, String line) {
         try {
             Path parent = file.getParent();

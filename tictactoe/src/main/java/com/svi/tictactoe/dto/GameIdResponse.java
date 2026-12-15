@@ -1,10 +1,6 @@
 package com.svi.tictactoe.dto;
 
-/**
- * One entry in the list of a player's games: {"gameid": "..."}.
- */
 public class GameIdResponse {
-
     private String gameid;
 
     public GameIdResponse() {

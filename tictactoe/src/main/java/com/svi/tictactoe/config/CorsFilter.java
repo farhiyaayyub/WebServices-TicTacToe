@@ -17,15 +17,9 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * CORS for the game frontend.
- * - Request side: answers every OPTIONS preflight with 200 {"msg":"OK"} before resource matching.
- * - Response side: adds the CORS headers when the Origin is on the allowed list.
- */
 @Provider
 @PreMatching
 public class CorsFilter implements ContainerRequestFilter, ContainerResponseFilter {
-
     private static final Set<String> ALLOWED_ORIGINS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
             AppConstants.CORS_ORIGIN_FRONTEND,
             AppConstants.CORS_ORIGIN_LIVE_SERVER)));

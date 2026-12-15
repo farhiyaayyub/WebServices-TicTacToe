@@ -19,7 +19,6 @@ body:
 scripts:
   - type: beforeRequest
     code: |-
-      // Fresh IDs on every run so cells are never already taken
       pm.collectionVariables.set('gameId', pm.variables.replaceIn('{{$guid}}'));
       pm.collectionVariables.set('playerXId', pm.variables.replaceIn('{{$guid}}'));
       pm.collectionVariables.set('playerOId', pm.variables.replaceIn('{{$guid}}'));

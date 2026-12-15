@@ -3,12 +3,7 @@ package com.svi.tictactoe.dto;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
-/**
- * Request body of POST /api/v1/games/save.
- * Format rules (UUID, X/O, 0-8, date, name) are checked in the service layer.
- */
 public class SaveMoveRequest {
-
     @NotBlank
     private String gameid;
 

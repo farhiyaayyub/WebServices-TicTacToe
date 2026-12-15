@@ -13,12 +13,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.locks.ReentrantLock;
 
-/**
- * Flat-file player repository. One game ID per line.
- */
 @ApplicationScoped
 public class FilePlayerRepository implements PlayerRepository {
-
     @Inject
     private RecordsConfig recordsConfig;
 

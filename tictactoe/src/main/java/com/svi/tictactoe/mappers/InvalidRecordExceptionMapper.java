@@ -9,12 +9,8 @@ import javax.ws.rs.ext.ExceptionMapper;
 import javax.ws.rs.ext.Provider;
 import java.util.logging.Logger;
 
-/**
- * InvalidRecordException -> 400 {"msg":"Record could not be saved."}
- */
 @Provider
 public class InvalidRecordExceptionMapper implements ExceptionMapper<InvalidRecordException> {
-
     private static final Logger LOGGER = Logger.getLogger(InvalidRecordExceptionMapper.class.getName());
 
     @Override

@@ -2,12 +2,8 @@ package com.svi.tictactoe.dto;
 
 import javax.json.bind.annotation.JsonbPropertyOrder;
 
-/**
- * One move in the response of GET /api/v1/games/{gameid}.
- */
 @JsonbPropertyOrder({"gameid", "playerid", "playerName", "symbol", "location", "datesave"})
 public class MoveResponse {
-
     private String gameid;
     private String playerid;
     private String playerName;

@@ -1,10 +1,6 @@
 package com.svi.tictactoe.dto;
 
-/**
- * Response body that only carries a message: {"msg": "..."}.
- */
 public class MessageResponse {
-
     private String msg;
 
     public MessageResponse() {

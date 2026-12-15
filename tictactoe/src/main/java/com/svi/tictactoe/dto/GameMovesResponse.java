@@ -4,12 +4,8 @@ import javax.json.bind.annotation.JsonbPropertyOrder;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Response of GET /api/v1/games/{gameid}: {"list": [...moves], "msg": "..."}.
- */
 @JsonbPropertyOrder({"list", "msg"})
 public class GameMovesResponse {
-
     private List<MoveResponse> list = new ArrayList<>();
     private String msg;
 

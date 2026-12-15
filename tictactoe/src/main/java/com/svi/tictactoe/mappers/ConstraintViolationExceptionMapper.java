@@ -9,12 +9,8 @@ import javax.ws.rs.ext.ExceptionMapper;
 import javax.ws.rs.ext.Provider;
 import java.util.logging.Logger;
 
-/**
- * Bean Validation failure (missing body, blank or null field) -> 400 {"msg":"Record could not be saved."}
- */
 @Provider
 public class ConstraintViolationExceptionMapper implements ExceptionMapper<ConstraintViolationException> {
-
     private static final Logger LOGGER = Logger.getLogger(ConstraintViolationExceptionMapper.class.getName());
 
     @Override

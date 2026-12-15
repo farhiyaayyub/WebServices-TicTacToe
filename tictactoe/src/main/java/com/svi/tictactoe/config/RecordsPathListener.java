@@ -11,13 +11,8 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.logging.Logger;
 
-/**
- * Runs at startup: reads the records.path context-param from web.xml,
- * creates the folder if it is missing, and hands the path to RecordsConfig.
- */
 @WebListener
 public class RecordsPathListener implements ServletContextListener {
-
     private static final Logger LOGGER = Logger.getLogger(RecordsPathListener.class.getName());
 
     @Inject
@@ -37,6 +32,5 @@ public class RecordsPathListener implements ServletContextListener {
 
     @Override
     public void contextDestroyed(ServletContextEvent event) {
-        // nothing to clean up
     }
 }

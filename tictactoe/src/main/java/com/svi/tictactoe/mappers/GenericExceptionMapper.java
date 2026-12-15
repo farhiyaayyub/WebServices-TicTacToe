@@ -9,13 +9,8 @@ import javax.ws.rs.ext.Provider;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * Catch-all -> 500 {"msg":"The server ran into an unexpected exception."}
- * The stack trace is logged on the server only, never sent to the client.
- */
 @Provider
 public class GenericExceptionMapper implements ExceptionMapper<Exception> {
-
     private static final Logger LOGGER = Logger.getLogger(GenericExceptionMapper.class.getName());
 
     @Override

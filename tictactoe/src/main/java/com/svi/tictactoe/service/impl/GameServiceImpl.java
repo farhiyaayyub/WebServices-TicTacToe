@@ -3,12 +3,12 @@ package com.svi.tictactoe.service.impl;
 import com.svi.tictactoe.constants.AppConstants;
 import com.svi.tictactoe.dto.GameMovesResponse;
 import com.svi.tictactoe.dto.MessageResponse;
-import com.svi.tictactoe.dto.MoveResponse;
 import com.svi.tictactoe.dto.SaveMoveRequest;
 import com.svi.tictactoe.enums.ErrorMessage;
 import com.svi.tictactoe.enums.Symbol;
 import com.svi.tictactoe.exceptions.InvalidRecordException;
 import com.svi.tictactoe.exceptions.RecordNotFoundException;
+import com.svi.tictactoe.mappers.MoveMapper;
 import com.svi.tictactoe.model.Move;
 import com.svi.tictactoe.repository.GameRepository;
 import com.svi.tictactoe.repository.PlayerRepository;
@@ -30,12 +30,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.locks.ReentrantLock;
 
-/**
- * Validates and saves moves, and returns the moves of a game.
- */
 @ApplicationScoped
 public class GameServiceImpl implements GameService {
-
     @Inject
     private GameRepository gameRepository;
 
@@ -45,13 +41,14 @@ public class GameServiceImpl implements GameService {
     @Inject
     private Validator validator;
 
+    @Inject
+    private MoveMapper moveMapper;
+
     @Override
     public MessageResponse saveMove(SaveMoveRequest request) {
         validateBean(request);
         Move move = toValidMove(request);
 
-        // Hold the game lock across "is the cell free?" and "append", so two
-        // simultaneous saves can never both take the same cell.
         ReentrantLock gameLock = LockUtils.lockFor(AppConstants.GAME_LOCK_PREFIX + move.getGameId());
         gameLock.lock();
         try {
@@ -66,27 +63,16 @@ public class GameServiceImpl implements GameService {
 
     @Override
     public GameMovesResponse getGameMoves(String gameId) {
-        // A non-UUID can never be a file name we wrote; this also blocks paths like "../x".
         if (!ValidationUtils.isValidUuid(gameId)) {
             throw new RecordNotFoundException("Invalid game ID: " + gameId);
         }
         List<Move> moves = new ArrayList<>(gameRepository.findByGameId(ValidationUtils.normalizeUuid(gameId)));
-        // Stable sort: moves with the same datesave keep their file order.
+
         Collections.sort(moves, Comparator.comparing(Move::getDateSave));
 
-        GameMovesResponse response = new GameMovesResponse();
-        for (Move move : moves) {
-            response.getList().add(toResponse(move));
-        }
-        response.setMsg(ErrorMessage.RECORDS_FOUND.getMessage());
-        return response;
+        return moveMapper.toGameMovesResponse(moves, ErrorMessage.RECORDS_FOUND.getMessage());
     }
 
-    /**
-     * Runs the DTO's Bean Validation constraints (@NotBlank / @NotNull) explicitly.
-     * Payara 5 does not apply CDI method validation to this bean, so @Valid on the
-     * interface alone is not enough (verified at runtime).
-     */
     private void validateBean(SaveMoveRequest request) {
         if (request == null) {
             throw new InvalidRecordException("Request body is missing.");
@@ -97,7 +83,6 @@ public class GameServiceImpl implements GameService {
         }
     }
 
-    /** Checks every field format and builds the Move; throws 400 on the first invalid field. */
     private Move toValidMove(SaveMoveRequest request) {
         if (!ValidationUtils.isValidUuid(request.getGameid())) {
             throw new InvalidRecordException("gameid is not a valid UUID.");
@@ -124,7 +109,6 @@ public class GameServiceImpl implements GameService {
                 request.getPlayerName().trim(), symbol, request.getLocation(), dateSave);
     }
 
-    /** Rejects the move if that cell already has a move in this game. Turn order is NOT checked. */
     private void ensureCellIsFree(Move move) {
         for (Move existing : findMovesOrEmpty(move.getGameId())) {
             if (existing.getLocation() == move.getLocation()) {
@@ -133,7 +117,6 @@ public class GameServiceImpl implements GameService {
         }
     }
 
-    /** Adds the game to the player's file only once, however many moves the game has. */
     private void addGameToPlayer(String playerId, String gameId) {
         ReentrantLock playerLock = LockUtils.lockFor(AppConstants.PLAYER_LOCK_PREFIX + playerId);
         playerLock.lock();
@@ -146,7 +129,6 @@ public class GameServiceImpl implements GameService {
         }
     }
 
-    /** A new game has no file yet. */
     private List<Move> findMovesOrEmpty(String gameId) {
         try {
             return gameRepository.findByGameId(gameId);
@@ -155,23 +137,11 @@ public class GameServiceImpl implements GameService {
         }
     }
 
-    /** A new player has no file yet. */
     private List<String> findGameIdsOrEmpty(String playerId) {
         try {
             return playerRepository.findGameIds(playerId);
         } catch (RecordNotFoundException e) {
             return Collections.emptyList();
         }
-    }
-
-    private MoveResponse toResponse(Move move) {
-        MoveResponse response = new MoveResponse();
-        response.setGameid(move.getGameId());
-        response.setPlayerid(move.getPlayerId());
-        response.setPlayerName(move.getPlayerName());
-        response.setSymbol(move.getSymbol().name());
-        response.setLocation(move.getLocation());
-        response.setDatesave(DateUtils.format(move.getDateSave()));
-        return response;
     }
 }

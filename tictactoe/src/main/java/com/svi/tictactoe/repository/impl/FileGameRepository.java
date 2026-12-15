@@ -17,13 +17,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.locks.ReentrantLock;
 
-/**
- * Flat-file game repository. One move per line:
- * gameid,playerid,playerName,symbol,location,datesave
- */
 @ApplicationScoped
 public class FileGameRepository implements GameRepository {
-
     @Inject
     private RecordsConfig recordsConfig;
 
@@ -67,7 +62,6 @@ public class FileGameRepository implements GameRepository {
                 DateUtils.format(move.getDateSave()));
     }
 
-    /** A malformed line means the file was corrupted: fail with 500 rather than hide data. */
     private Move toMove(String line) {
         String[] fields = line.split(AppConstants.DELIMITER, -1);
         if (fields.length != AppConstants.MOVE_FIELD_COUNT) {

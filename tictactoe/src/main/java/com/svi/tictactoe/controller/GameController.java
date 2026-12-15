@@ -16,10 +16,6 @@ import javax.ws.rs.PathParam;
 import javax.ws.rs.Produces;
 import javax.ws.rs.core.MediaType;
 
-/**
- * POST /api/v1/games/save     -> save one move
- * GET  /api/v1/games/{gameid} -> moves of a game
- */
 @RequestScoped
 @Path(ApiPaths.V1_GAMES)
 @Produces(MediaType.APPLICATION_JSON)

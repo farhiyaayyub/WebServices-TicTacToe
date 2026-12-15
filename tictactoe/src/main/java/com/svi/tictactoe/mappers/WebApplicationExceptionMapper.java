@@ -8,16 +8,8 @@ import javax.ws.rs.core.Response;
 import javax.ws.rs.ext.ExceptionMapper;
 import javax.ws.rs.ext.Provider;
 
-/**
- * Errors raised by JAX-RS itself, so they get a JSON "msg" instead of an HTML page:
- * - 404 unknown URL                      -> 404 "Record not found."
- * - 400 bad request / 415 no JSON body   -> 400 "Record could not be saved."
- * - other 4xx (e.g. 405 wrong method)    -> same status, "Record could not be saved."
- * - 5xx                                  -> 500 "The server ran into an unexpected exception."
- */
 @Provider
 public class WebApplicationExceptionMapper implements ExceptionMapper<WebApplicationException> {
-
     private static final int BAD_REQUEST = 400;
     private static final int NOT_FOUND = 404;
     private static final int UNSUPPORTED_MEDIA_TYPE = 415;

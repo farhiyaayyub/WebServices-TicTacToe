@@ -1,8 +1,5 @@
 package com.svi.tictactoe.enums;
 
-/**
- * Every HTTP status code and "msg" text the web service returns.
- */
 public enum ErrorMessage {
     OK(200, "OK"),
     RECORD_SAVED(200, "Record saved."),

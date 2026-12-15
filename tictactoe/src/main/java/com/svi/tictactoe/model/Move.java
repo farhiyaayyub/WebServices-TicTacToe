@@ -4,11 +4,7 @@ import com.svi.tictactoe.enums.Symbol;
 
 import java.time.LocalDateTime;
 
-/**
- * One move of a game, as stored in records/&lt;gameid&gt;.txt.
- */
 public class Move {
-
     private String gameId;
     private String playerId;
     private String playerName;
