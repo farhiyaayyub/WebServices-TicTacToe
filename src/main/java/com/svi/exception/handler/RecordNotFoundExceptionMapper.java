@@ -1,0 +1,17 @@
+package com.svi.exception.handler;
+
+import com.svi.enums.ResponseMessage;
+import com.svi.exception.RecordNotFoundException;
+import com.svi.util.ResponseUtils;
+
+import javax.ws.rs.core.Response;
+import javax.ws.rs.ext.ExceptionMapper;
+import javax.ws.rs.ext.Provider;
+
+@Provider
+public class RecordNotFoundExceptionMapper implements ExceptionMapper<RecordNotFoundException> {
+    @Override
+    public Response toResponse(RecordNotFoundException exception) {
+        return ResponseUtils.build(ResponseMessage.RECORD_NOT_FOUND);
+    }
+}

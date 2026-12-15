@@ -1,0 +1,18 @@
+<web-app version="4.0"
+         xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd">
+
+    <context-param>
+        <param-name>records.path</param-name>
+        <param-value>${user.home}/tictactoe/records</param-value>
+    </context-param>
+    <context-param>
+        <param-name>cors.allowed-origins</param-name>
+        <param-value>http://localhost:8080,http://127.0.0.1:5500</param-value>
+    </context-param>
+
+    <welcome-file-list>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+</web-app>
