@@ -1,0 +1,13 @@
+$kind: http-request
+name: Unknown gameid -> 404
+url: "{{baseUrl}}/games/{{unknownId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('404 Record not found.', function () {
+          pm.response.to.have.status(404);
+          pm.expect(pm.response.json().msg).to.eql('Record not found.');
+      });
+    language: text/javascript
+order: 2000

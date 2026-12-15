@@ -10,4 +10,4 @@ cloudResources:
 
 localResources:
   collections:
-    - ../tictactoe/postman/tictactoe.postman_collection.json
+    - ../tictactoe/postman/Tic Tac Toe Web Service

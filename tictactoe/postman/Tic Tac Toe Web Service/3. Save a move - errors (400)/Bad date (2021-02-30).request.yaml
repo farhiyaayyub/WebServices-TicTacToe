@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/games/save"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "gameid": "{{gameId}}",
+      "playerid": "{{playerXId}}",
+      "playerName": "Alice",
+      "symbol": "X",
+      "location": 1,
+      "datesave": "2021-02-30 01:00:30"
+    }
+order: 10000

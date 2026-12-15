@@ -1,0 +1,34 @@
+$kind: http-request
+name: Save X at 4 (new game) -> 200
+url: "{{baseUrl}}/games/save"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: text
+  content: |-
+    {
+      "gameid": "{{gameId}}",
+      "playerid": "{{playerXId}}",
+      "playerName": "Alice",
+      "symbol": "X",
+      "location": 4,
+      "datesave": "2021-11-11 01:00:00"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      // Fresh IDs on every run so cells are never already taken
+      pm.collectionVariables.set('gameId', pm.variables.replaceIn('{{$guid}}'));
+      pm.collectionVariables.set('playerXId', pm.variables.replaceIn('{{$guid}}'));
+      pm.collectionVariables.set('playerOId', pm.variables.replaceIn('{{$guid}}'));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test('200 Record saved.', function () {
+          pm.response.to.have.status(200);
+          pm.expect(pm.response.json().msg).to.eql('Record saved.');
+      });
+    language: text/javascript
+order: 1000

@@ -1,0 +1,18 @@
+$kind: http-request
+name: Pagination page past the end -> 200 empty list
+url: "{{baseUrl}}/players/{{playerXId}}/games?page=2&size=1"
+method: GET
+queryParams:
+  page: "2"
+  size: "1"
+scripts:
+  - type: afterResponse
+    code: |-
+      const body = pm.response.json();
+      pm.test('200 with empty list, total still 1', function () {
+          pm.response.to.have.status(200);
+          pm.expect(body.list).to.eql([]);
+          pm.expect(body.total).to.eql(1);
+      });
+    language: text/javascript
+order: 3000

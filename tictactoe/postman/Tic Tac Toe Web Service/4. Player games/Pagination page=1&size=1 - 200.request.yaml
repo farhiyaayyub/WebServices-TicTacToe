@@ -1,0 +1,19 @@
+$kind: http-request
+name: Pagination page=1&size=1 -> 200
+url: "{{baseUrl}}/players/{{playerXId}}/games?page=1&size=1"
+method: GET
+queryParams:
+  page: "1"
+  size: "1"
+scripts:
+  - type: afterResponse
+    code: |-
+      const body = pm.response.json();
+      pm.test('200 with page 1, size 1, one entry', function () {
+          pm.response.to.have.status(200);
+          pm.expect(body.page).to.eql(1);
+          pm.expect(body.size).to.eql(1);
+          pm.expect(body.list.length).to.eql(1);
+      });
+    language: text/javascript
+order: 2000

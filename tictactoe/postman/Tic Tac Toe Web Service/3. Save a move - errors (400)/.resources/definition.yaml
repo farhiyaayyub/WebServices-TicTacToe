@@ -1,0 +1,10 @@
+$kind: collection
+scripts:
+  - type: http:afterResponse
+    code: |-
+      pm.test('400 Record could not be saved.', function () {
+          pm.response.to.have.status(400);
+          pm.expect(pm.response.json().msg).to.eql('Record could not be saved.');
+      });
+    language: text/javascript
+order: 3000
