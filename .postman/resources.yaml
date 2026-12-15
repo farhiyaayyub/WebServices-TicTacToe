@@ -1,6 +1,0 @@
-workspace:
-  id: 9f6cba27-2a14-4a6c-8648-5601c3dca94a
-
-localResources:
-  collections:
-    - ../tictactoe/postman/Tic Tac Toe Web Service
