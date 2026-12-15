@@ -63,6 +63,13 @@ $env:JAVA_HOME = "C:\Program Files\Java\jdk-1.8"
 .\mvnw.cmd clean package payara-micro:start
 ```
 
+If Maven fails with `PKIX path building failed` (the network inspects HTTPS traffic), let Java use
+the Windows certificate store (JDK 11 or newer):
+
+```
+$env:MAVEN_OPTS = "-Djavax.net.ssl.trustStoreType=Windows-ROOT"
+```
+
 | Item     | Value                                    |
 |----------|------------------------------------------|
 | Port     | **8081** (the game frontend uses 8080)   |
