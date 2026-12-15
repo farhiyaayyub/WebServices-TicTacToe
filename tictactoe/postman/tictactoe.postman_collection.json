@@ -1,0 +1,339 @@
+{
+  "info": {
+    "name": "Tic Tac Toe Web Service",
+    "description": "Every endpoint of the Tic Tac Toe web service plus error cases. Run the folders in order (Collection Runner): '2. Save a move' creates fresh UUIDs, which the later folders use.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8081/api/v1" },
+    { "key": "gameId", "value": "" },
+    { "key": "playerXId", "value": "" },
+    { "key": "playerOId", "value": "" },
+    { "key": "unknownId", "value": "00000000-0000-0000-0000-000000000000" }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Response is JSON with a msg field', function () {",
+          "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+          "    pm.expect(pm.response.json()).to.have.property('msg');",
+          "});"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health",
+      "item": [
+        {
+          "name": "GET health -> 200 OK",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 {\"msg\":\"OK\"}', function () {",
+            "    pm.response.to.have.status(200);",
+            "    pm.expect(pm.response.json().msg).to.eql('OK');",
+            "});"
+          ] } }],
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/health" }
+        }
+      ]
+    },
+    {
+      "name": "2. Save a move",
+      "item": [
+        {
+          "name": "Save X at 4 (new game) -> 200",
+          "event": [
+            { "listen": "prerequest", "script": { "type": "text/javascript", "exec": [
+              "// Fresh IDs on every run so cells are never already taken",
+              "pm.collectionVariables.set('gameId', pm.variables.replaceIn('{{$guid}}'));",
+              "pm.collectionVariables.set('playerXId', pm.variables.replaceIn('{{$guid}}'));",
+              "pm.collectionVariables.set('playerOId', pm.variables.replaceIn('{{$guid}}'));"
+            ] } },
+            { "listen": "test", "script": { "type": "text/javascript", "exec": [
+              "pm.test('200 Record saved.', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.json().msg).to.eql('Record saved.');",
+              "});"
+            ] } }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerXId}}\",\n  \"playerName\": \"Alice\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2021-11-11 01:00:00\"\n}" },
+            "url": "{{baseUrl}}/games/save"
+          }
+        },
+        {
+          "name": "Save O at 0 (datesave 01:00:10) -> 200",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 Record saved.', function () {",
+            "    pm.response.to.have.status(200);",
+            "    pm.expect(pm.response.json().msg).to.eql('Record saved.');",
+            "});"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerOId}}\",\n  \"playerName\": \"Bob\",\n  \"symbol\": \"O\",\n  \"location\": 0,\n  \"datesave\": \"2021-11-11 01:00:10\"\n}" },
+            "url": "{{baseUrl}}/games/save"
+          }
+        },
+        {
+          "name": "Save X at 8 (earlier datesave 01:00:05, same player again) -> 200",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 Record saved.', function () {",
+            "    pm.response.to.have.status(200);",
+            "    pm.expect(pm.response.json().msg).to.eql('Record saved.');",
+            "});"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerXId}}\",\n  \"playerName\": \"Alice\",\n  \"symbol\": \"X\",\n  \"location\": 8,\n  \"datesave\": \"2021-11-11 01:00:05\"\n}" },
+            "url": "{{baseUrl}}/games/save"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Save a move - errors (400)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('400 Record could not be saved.', function () {",
+        "    pm.response.to.have.status(400);",
+        "    pm.expect(pm.response.json().msg).to.eql('Record could not be saved.');",
+        "});"
+      ] } }],
+      "item": [
+        {
+          "name": "Taken cell (O at 4)",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerOId}}\",\n  \"playerName\": \"Bob\",\n  \"symbol\": \"O\",\n  \"location\": 4,\n  \"datesave\": \"2021-11-11 01:00:20\"\n}" },
+            "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "Missing body",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "Malformed JSON",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"gameid\": " }, "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "Missing field (no playerid)",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerName\": \"Alice\",\n  \"symbol\": \"X\",\n  \"location\": 1,\n  \"datesave\": \"2021-11-11 01:00:30\"\n}" },
+            "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "Missing field (no location)",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerXId}}\",\n  \"playerName\": \"Alice\",\n  \"symbol\": \"X\",\n  \"datesave\": \"2021-11-11 01:00:30\"\n}" },
+            "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "Bad UUID (gameid)",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"not-a-uuid\",\n  \"playerid\": \"{{playerXId}}\",\n  \"playerName\": \"Alice\",\n  \"symbol\": \"X\",\n  \"location\": 1,\n  \"datesave\": \"2021-11-11 01:00:30\"\n}" },
+            "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "Symbol Z",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerXId}}\",\n  \"playerName\": \"Alice\",\n  \"symbol\": \"Z\",\n  \"location\": 1,\n  \"datesave\": \"2021-11-11 01:00:30\"\n}" },
+            "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "Location 9",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerXId}}\",\n  \"playerName\": \"Alice\",\n  \"symbol\": \"X\",\n  \"location\": 9,\n  \"datesave\": \"2021-11-11 01:00:30\"\n}" },
+            "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "Location not a number",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerXId}}\",\n  \"playerName\": \"Alice\",\n  \"symbol\": \"X\",\n  \"location\": \"abc\",\n  \"datesave\": \"2021-11-11 01:00:30\"\n}" },
+            "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "Bad date (2021-02-30)",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerXId}}\",\n  \"playerName\": \"Alice\",\n  \"symbol\": \"X\",\n  \"location\": 1,\n  \"datesave\": \"2021-02-30 01:00:30\"\n}" },
+            "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "Bad date (wrong format)",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerXId}}\",\n  \"playerName\": \"Alice\",\n  \"symbol\": \"X\",\n  \"location\": 1,\n  \"datesave\": \"11/11/2021 1:00\"\n}" },
+            "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "playerName with a comma",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerXId}}\",\n  \"playerName\": \"Al,ice\",\n  \"symbol\": \"X\",\n  \"location\": 1,\n  \"datesave\": \"2021-11-11 01:00:30\"\n}" },
+            "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "playerName empty",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerXId}}\",\n  \"playerName\": \"\",\n  \"symbol\": \"X\",\n  \"location\": 1,\n  \"datesave\": \"2021-11-11 01:00:30\"\n}" },
+            "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "playerName only spaces",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerXId}}\",\n  \"playerName\": \"   \",\n  \"symbol\": \"X\",\n  \"location\": 1,\n  \"datesave\": \"2021-11-11 01:00:30\"\n}" },
+            "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "playerName 21 characters",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerXId}}\",\n  \"playerName\": \"abcdefghijklmnopqrstu\",\n  \"symbol\": \"X\",\n  \"location\": 1,\n  \"datesave\": \"2021-11-11 01:00:30\"\n}" },
+            "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "playerName with a line break",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerXId}}\",\n  \"playerName\": \"Al\\nice\",\n  \"symbol\": \"X\",\n  \"location\": 1,\n  \"datesave\": \"2021-11-11 01:00:30\"\n}" },
+            "url": "{{baseUrl}}/games/save" }
+        }
+      ]
+    },
+    {
+      "name": "4. Player games",
+      "item": [
+        {
+          "name": "All games of player X -> 200 (game listed once)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "const body = pm.response.json();",
+            "pm.test('200 Records found.', function () {",
+            "    pm.response.to.have.status(200);",
+            "    pm.expect(body.msg).to.eql('Records found.');",
+            "});",
+            "pm.test('Game listed once although player X made 2 moves', function () {",
+            "    pm.expect(body.total).to.eql(1);",
+            "    pm.expect(body.list).to.eql([{ gameid: pm.collectionVariables.get('gameId') }]);",
+            "    pm.expect(body.page).to.eql(1);",
+            "});"
+          ] } }],
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/players/{{playerXId}}/games" }
+        },
+        {
+          "name": "Pagination page=1&size=1 -> 200",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "const body = pm.response.json();",
+            "pm.test('200 with page 1, size 1, one entry', function () {",
+            "    pm.response.to.have.status(200);",
+            "    pm.expect(body.page).to.eql(1);",
+            "    pm.expect(body.size).to.eql(1);",
+            "    pm.expect(body.list.length).to.eql(1);",
+            "});"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/players/{{playerXId}}/games?page=1&size=1", "host": ["{{baseUrl}}"], "path": ["players", "{{playerXId}}", "games"], "query": [{ "key": "page", "value": "1" }, { "key": "size", "value": "1" }] } }
+        },
+        {
+          "name": "Pagination page past the end -> 200 empty list",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "const body = pm.response.json();",
+            "pm.test('200 with empty list, total still 1', function () {",
+            "    pm.response.to.have.status(200);",
+            "    pm.expect(body.list).to.eql([]);",
+            "    pm.expect(body.total).to.eql(1);",
+            "});"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/players/{{playerXId}}/games?page=2&size=1", "host": ["{{baseUrl}}"], "path": ["players", "{{playerXId}}", "games"], "query": [{ "key": "page", "value": "2" }, { "key": "size", "value": "1" }] } }
+        },
+        {
+          "name": "Pagination page=0 -> 400",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('400', function () { pm.response.to.have.status(400); });"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/players/{{playerXId}}/games?page=0", "host": ["{{baseUrl}}"], "path": ["players", "{{playerXId}}", "games"], "query": [{ "key": "page", "value": "0" }] } }
+        },
+        {
+          "name": "Pagination size=0 -> 400",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('400', function () { pm.response.to.have.status(400); });"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/players/{{playerXId}}/games?size=0", "host": ["{{baseUrl}}"], "path": ["players", "{{playerXId}}", "games"], "query": [{ "key": "size", "value": "0" }] } }
+        },
+        {
+          "name": "Unknown playerid -> 404",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('404 Record not found.', function () {",
+            "    pm.response.to.have.status(404);",
+            "    pm.expect(pm.response.json().msg).to.eql('Record not found.');",
+            "});"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/players/{{unknownId}}/games" }
+        }
+      ]
+    },
+    {
+      "name": "5. Game moves",
+      "item": [
+        {
+          "name": "Moves of the game -> 200 sorted by datesave",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "const body = pm.response.json();",
+            "pm.test('200 Records found.', function () {",
+            "    pm.response.to.have.status(200);",
+            "    pm.expect(body.msg).to.eql('Records found.');",
+            "});",
+            "pm.test('3 moves in ascending datesave order (4, 8, 0)', function () {",
+            "    pm.expect(body.list.map(m => m.location)).to.eql([4, 8, 0]);",
+            "    pm.expect(body.list.map(m => m.datesave)).to.eql(['2021-11-11 01:00:00', '2021-11-11 01:00:05', '2021-11-11 01:00:10']);",
+            "});",
+            "pm.test('Each move has all fields, location is a number', function () {",
+            "    body.list.forEach(function (m) {",
+            "        pm.expect(m).to.have.all.keys('gameid', 'playerid', 'playerName', 'symbol', 'location', 'datesave');",
+            "        pm.expect(m.location).to.be.a('number');",
+            "    });",
+            "    pm.expect(body.list[0].playerName).to.eql('Alice');",
+            "});"
+          ] } }],
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/games/{{gameId}}" }
+        },
+        {
+          "name": "Unknown gameid -> 404",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('404 Record not found.', function () {",
+            "    pm.response.to.have.status(404);",
+            "    pm.expect(pm.response.json().msg).to.eql('Record not found.');",
+            "});"
+          ] } }],
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/games/{{unknownId}}" }
+        }
+      ]
+    },
+    {
+      "name": "6. CORS",
+      "item": [
+        {
+          "name": "Preflight from http://localhost:8080 -> 200 with CORS headers",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 with Access-Control-Allow-Origin', function () {",
+            "    pm.response.to.have.status(200);",
+            "    pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.eql('http://localhost:8080');",
+            "    pm.expect(pm.response.headers.get('Access-Control-Allow-Methods')).to.include('POST');",
+            "});"
+          ] } }],
+          "request": { "method": "OPTIONS", "header": [{ "key": "Origin", "value": "http://localhost:8080" }, { "key": "Access-Control-Request-Method", "value": "POST" }, { "key": "Access-Control-Request-Headers", "value": "Content-Type" }], "url": "{{baseUrl}}/games/save" }
+        },
+        {
+          "name": "Not-allowed origin -> no CORS headers",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('No Access-Control-Allow-Origin header', function () {",
+            "    pm.expect(pm.response.headers.has('Access-Control-Allow-Origin')).to.eql(false);",
+            "});"
+          ] } }],
+          "request": { "method": "GET", "header": [{ "key": "Origin", "value": "http://evil.example" }], "url": "{{baseUrl}}/health" }
+        }
+      ]
+    }
+  ]
+}

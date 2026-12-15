@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 9f6cba27-2a14-4a6c-8648-5601c3dca94a
+
+cloudResources:
+  collections:
+    ../postman/collections/Tic Tac Toe Web Service: 9351ee98-58a2-418b-8047-1124bf1edb81
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/games/save"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: '{"gameid": '
+order: 3000
