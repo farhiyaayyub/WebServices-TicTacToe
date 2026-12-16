@@ -1,9 +1,21 @@
+# IDE files (IntelliJ IDEA, Eclipse, VS Code)
 .idea/
 *.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# Build output
 target/
 **/.mvn/wrapper/maven-wrapper.jar
 
-# Postman app workspace files
+# Postman app workspace files (only tictactoe.postman_collection.json is shared)
 .postman/
+postman/collections/
+postman/documents/
 postman/environments/
+postman/flows/
 postman/globals/
+postman/mocks/
+postman/specs/
