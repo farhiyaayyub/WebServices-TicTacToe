@@ -64,12 +64,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             },
@@ -124,12 +124,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             },
@@ -173,12 +173,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             },
@@ -237,12 +237,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             },
@@ -268,12 +268,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             }
@@ -290,12 +290,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             },
@@ -321,12 +321,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             },
@@ -352,12 +352,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             },
@@ -383,12 +383,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             },
@@ -414,12 +414,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             },
@@ -445,12 +445,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             },
@@ -476,12 +476,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             },
@@ -507,12 +507,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             },
@@ -538,12 +538,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             },
@@ -574,12 +574,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             },
@@ -624,12 +624,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/player/{{playerXId}}/games",
+              "raw": "{{baseUrl}}/players/{{playerXId}}/games",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "player",
+                "players",
                 "{{playerXId}}",
                 "games"
               ]
@@ -668,12 +668,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/player/{{playerXId}}/games?page=1&size=1",
+              "raw": "{{baseUrl}}/players/{{playerXId}}/games?page=1&size=1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "player",
+                "players",
                 "{{playerXId}}",
                 "games"
               ],
@@ -718,12 +718,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/player/{{playerXId}}/games?page=2&size=1",
+              "raw": "{{baseUrl}}/players/{{playerXId}}/games?page=2&size=1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "player",
+                "players",
                 "{{playerXId}}",
                 "games"
               ],
@@ -767,12 +767,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/player/{{playerXId}}/games?page=0",
+              "raw": "{{baseUrl}}/players/{{playerXId}}/games?page=0",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "player",
+                "players",
                 "{{playerXId}}",
                 "games"
               ],
@@ -807,12 +807,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/player/{{playerXId}}/games?size=0",
+              "raw": "{{baseUrl}}/players/{{playerXId}}/games?size=0",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "player",
+                "players",
                 "{{playerXId}}",
                 "games"
               ],
@@ -847,12 +847,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/player/{{unknownId}}/games",
+              "raw": "{{baseUrl}}/players/{{unknownId}}/games",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "player",
+                "players",
                 "{{unknownId}}",
                 "games"
               ]
@@ -884,12 +884,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/player/not-a-uuid/games",
+              "raw": "{{baseUrl}}/players/not-a-uuid/games",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "player",
+                "players",
                 "not-a-uuid",
                 "games"
               ]
@@ -926,12 +926,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/{{gameId}}",
+              "raw": "{{baseUrl}}/games/{{gameId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "{{gameId}}"
               ]
             }
@@ -973,12 +973,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/{{unknownId}}",
+              "raw": "{{baseUrl}}/games/{{unknownId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "{{unknownId}}"
               ]
             }
@@ -1009,12 +1009,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/not-a-uuid",
+              "raw": "{{baseUrl}}/games/not-a-uuid",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "not-a-uuid"
               ]
             }
@@ -1058,12 +1058,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/game/save",
+              "raw": "{{baseUrl}}/games/save",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "game",
+                "games",
                 "save"
               ]
             }
@@ -1138,7 +1138,7 @@
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:8081/rest"
+      "value": "http://localhost:8081/api/v1"
     },
     {
       "key": "gameId",
