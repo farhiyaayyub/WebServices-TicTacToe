@@ -17,7 +17,7 @@ move to flat files and returns a player's game history.
 │   └── tictactoe.postman_collection.json   Postman Collection v2.1
 └── src/main/
     ├── java/com/svi/
-    │   ├── config        TicTacToeApplication (@ApplicationPath "api/v1"), AppConfig, CorsFilter
+    │   ├── config        TicTacToeApplication (@ApplicationPath "rest"), AppConfig, CorsFilter
     │   ├── constant      ApiPaths (URL segments), AppConstants (file format, limits, config keys)
     │   ├── controller    HealthController, GameController, PlayerController
     │   ├── dto
@@ -73,8 +73,8 @@ $env:MAVEN_OPTS = "-Djavax.net.ssl.trustStoreType=Windows-ROOT"
 | Item     | Value                                    |
 |----------|------------------------------------------|
 | Port     | **8081** (the game frontend uses 8080)   |
-| Base URL | `http://localhost:8081/api/v1`           |
-| Health   | `http://localhost:8081/api/v1/health`    |
+| Base URL | `http://localhost:8081/rest`             |
+| Health   | `http://localhost:8081/rest/health`      |
 
 The port is set in `pom.xml` (`payara-micro-maven-plugin` → `commandLineOptions` → `--port 8081`).
 
@@ -143,18 +143,18 @@ Every response is JSON and has a `msg` field.
 
 | Method | Path | Purpose |
 |--------|------|---------|
-| GET  | `/api/v1/health` | Health check |
-| POST | `/api/v1/games/save` | Save one move |
-| GET  | `/api/v1/games/{gameid}` | Moves of a game, sorted by `datesave` ascending |
-| GET  | `/api/v1/players/{playerid}/games` | Games of a player (optional `page`, `size`) |
+| GET  | `/rest/health` | Health check |
+| POST | `/rest/game/save` | Save one move |
+| GET  | `/rest/game/{gameid}` | Moves of a game, sorted by `datesave` ascending |
+| GET  | `/rest/player/{playerid}/games` | Games of a player (optional `page`, `size`) |
 
-### GET /api/v1/health
+### GET /rest/health
 
 ```
 200 {"msg":"OK"}
 ```
 
-### POST /api/v1/games/save
+### POST /rest/game/save
 
 Headers: `Content-Type: application/json`, `Accept: application/json`
 
@@ -177,7 +177,7 @@ Headers: `Content-Type: application/json`, `Accept: application/json`
 
 Turn order is **not** checked (the frontend enforces it); otherwise one failed save would block every later move.
 
-### GET /api/v1/games/{gameid}
+### GET /rest/game/{gameid}
 
 ```json
 {
@@ -200,7 +200,7 @@ Turn order is **not** checked (the frontend enforces it); otherwise one failed s
 | 404 | `{"msg":"Record not found."}` | no such game file, or `gameid` is not a UUID |
 | 500 | `{"msg":"The server ran into an unexpected exception."}` | unexpected error |
 
-### GET /api/v1/players/{playerid}/games
+### GET /rest/player/{playerid}/games
 
 ```json
 {
@@ -216,7 +216,7 @@ Pagination is optional. With `page` (default 1) and/or `size` (default 10), only
 returned, and the body also has `page`, `size` and `total`:
 
 ```
-GET /api/v1/players/5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90/games?page=1&size=10
+GET /rest/player/5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90/games?page=1&size=10
 ```
 
 | Code | Body | When |
@@ -252,7 +252,7 @@ written twice to a player file.
 The whole collection is one file: `postman/tictactoe.postman_collection.json` (Collection v2.1).
 
 1. In Postman click **Import**, then choose `postman/tictactoe.postman_collection.json`.
-2. The collection variable `baseUrl` is `http://localhost:8081/api/v1`. Change it if your port differs.
+2. The collection variable `baseUrl` is `http://localhost:8081/rest`. Change it if your port differs.
 3. Start the service, then run the collection with the **Collection Runner** in order.
 
 `2. Save a move` creates fresh UUIDs on every run, which the later folders use. The 28 requests

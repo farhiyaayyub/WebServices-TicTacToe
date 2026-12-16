@@ -20,7 +20,7 @@ import javax.ws.rs.core.MediaType;
 import java.util.UUID;
 
 @RequestScoped
-@Path(ApiPaths.GAMES)
+@Path(ApiPaths.GAME)
 @Produces(MediaType.APPLICATION_JSON)
 public class GameController {
     private final GameService gameService;

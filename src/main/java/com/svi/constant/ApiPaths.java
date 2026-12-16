@@ -6,9 +6,10 @@ public final class ApiPaths {
 
     private static final String SLASH = "/";
 
-    public static final String API_V1 = "api/v1";
+    public static final String REST = "rest";
+    public static final String GAME = "game";
+    public static final String PLAYER = "player";
     public static final String GAMES = "games";
-    public static final String PLAYERS = "players";
     public static final String SAVE = "save";
     public static final String HEALTH = "health";
 

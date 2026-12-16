@@ -17,7 +17,7 @@ import javax.ws.rs.core.MediaType;
 import java.util.UUID;
 
 @RequestScoped
-@Path(ApiPaths.PLAYERS)
+@Path(ApiPaths.PLAYER)
 @Produces(MediaType.APPLICATION_JSON)
 public class PlayerController {
     private final PlayerService playerService;
