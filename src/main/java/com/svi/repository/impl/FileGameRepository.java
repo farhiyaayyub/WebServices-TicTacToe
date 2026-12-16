@@ -64,6 +64,7 @@ public class FileGameRepository implements GameRepository {
         return String.join(AppConstants.DELIMITER,
                 move.getGameId(),
                 move.getPlayerId(),
+                move.getPlayerName(),
                 move.getSymbol().name(),
                 String.valueOf(move.getLocation()),
                 DateUtils.format(move.getDateSave()));
@@ -74,17 +75,17 @@ public class FileGameRepository implements GameRepository {
         if (fields.length != AppConstants.MOVE_FIELD_COUNT) {
             throw new IllegalStateException("Malformed move line: " + line);
         }
-        Symbol symbol = Symbol.fromValue(fields[2]);
-        LocalDateTime dateSave = DateUtils.tryParse(fields[4]);
+        Symbol symbol = Symbol.fromValue(fields[3]);
+        LocalDateTime dateSave = DateUtils.tryParse(fields[5]);
         if (symbol == null || dateSave == null) {
             throw new IllegalStateException("Malformed move line: " + line);
         }
         int location;
         try {
-            location = Integer.parseInt(fields[3]);
+            location = Integer.parseInt(fields[4]);
         } catch (NumberFormatException e) {
             throw new IllegalStateException("Malformed move line: " + line, e);
         }
-        return new Move(fields[0], fields[1], symbol, location, dateSave);
+        return new Move(fields[0], fields[1], fields[2], symbol, location, dateSave);
     }
 }

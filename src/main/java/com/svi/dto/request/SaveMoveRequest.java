@@ -2,6 +2,7 @@ package com.svi.dto.request;
 
 import com.svi.constant.AppConstants;
 import com.svi.validation.ValidDateTime;
+import com.svi.validation.ValidPlayerName;
 
 import javax.validation.constraints.Max;
 import javax.validation.constraints.Min;
@@ -16,6 +17,10 @@ public class SaveMoveRequest {
     @NotNull
     @Pattern(regexp = AppConstants.UUID_REGEX)
     private String playerid;
+
+    @NotNull
+    @ValidPlayerName
+    private String playerName;
 
     @NotNull
     @Pattern(regexp = AppConstants.SYMBOL_REGEX)
@@ -47,6 +52,14 @@ public class SaveMoveRequest {
 
     public void setPlayerid(String playerid) {
         this.playerid = playerid;
+    }
+
+    public String getPlayerName() {
+        return playerName;
+    }
+
+    public void setPlayerName(String playerName) {
+        this.playerName = playerName;
     }
 
     public String getSymbol() {

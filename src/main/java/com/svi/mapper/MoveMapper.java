@@ -18,6 +18,7 @@ public class MoveMapper {
         return new Move(
                 request.getGameid().toLowerCase(Locale.ROOT),
                 request.getPlayerid().toLowerCase(Locale.ROOT),
+                request.getPlayerName().trim(),
                 Symbol.valueOf(request.getSymbol()),
                 request.getLocation(),
                 DateUtils.tryParse(request.getDatesave()));
@@ -27,6 +28,7 @@ public class MoveMapper {
         MoveResponse response = new MoveResponse();
         response.setGameid(move.getGameId());
         response.setPlayerid(move.getPlayerId());
+        response.setPlayerName(move.getPlayerName());
         response.setSymbol(move.getSymbol().name());
         response.setLocation(move.getLocation());
         response.setDatesave(DateUtils.format(move.getDateSave()));

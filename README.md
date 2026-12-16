@@ -113,12 +113,12 @@ All files are UTF-8 text. Files are only ever appended to, never overwritten.
 **`records/<gameid>.txt`**: one move per line, comma-delimited:
 
 ```
-gameid,playerid,symbol,location,datesave
+gameid,playerid,playerName,symbol,location,datesave
 ```
 
 ```
-e35f5f93-51f7-4854-af72-fccc6f13bb55,5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90,X,4,2021-11-11 01:00:00
-e35f5f93-51f7-4854-af72-fccc6f13bb55,b7e2d9c4-3f1a-4e8b-a6d5-90c3f2e1a4b7,O,0,2021-11-11 01:00:05
+e35f5f93-51f7-4854-af72-fccc6f13bb55,5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90,Player 1,X,4,2021-11-11 01:00:00
+e35f5f93-51f7-4854-af72-fccc6f13bb55,b7e2d9c4-3f1a-4e8b-a6d5-90c3f2e1a4b7,Player 2,O,0,2021-11-11 01:00:05
 ```
 
 **`records/<playerid>.txt`**: one game ID per line. A game is written only once, however many moves
@@ -133,6 +133,7 @@ e35f5f93-51f7-4854-af72-fccc6f13bb55
 |------------|--------|------|
 | gameid     | text   | UUID (stored lower-case) |
 | playerid   | text   | UUID (stored lower-case) |
+| playerName | text   | required, 1–20 characters after trimming, no comma or line break (stored trimmed) |
 | symbol     | text   | `X` or `O` |
 | location   | number | 0–8 (cells numbered left to right, top to bottom, starting at 0) |
 | datesave   | text   | exactly `yyyy-MM-dd HH:mm:ss`, must be a real date |
@@ -162,6 +163,7 @@ Headers: `Content-Type: application/json`, `Accept: application/json`
 {
   "gameid": "e35f5f93-51f7-4854-af72-fccc6f13bb55",
   "playerid": "5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90",
+  "playerName": "Player 1",
   "symbol": "X",
   "location": 4,
   "datesave": "2021-11-11 01:00:00"
@@ -171,7 +173,7 @@ Headers: `Content-Type: application/json`, `Accept: application/json`
 | Code | Body | When |
 |------|------|------|
 | 200 | `{"msg":"Record saved."}` | saved |
-| 400 | `{"msg":"Record could not be saved."}` | body missing or not JSON, field missing, bad UUID, symbol not X/O, location not 0–8, bad date, **cell already taken in that game** |
+| 400 | `{"msg":"Record could not be saved."}` | body missing or not JSON, field missing, bad UUID, bad playerName, symbol not X/O, location not 0–8, bad date, **cell already taken in that game** |
 | 415 | `{"msg":"Unsupported media type. Use application/json."}` | `Content-Type` is not `application/json` |
 | 500 | `{"msg":"The server ran into an unexpected exception."}` | e.g. a file could not be written |
 
@@ -185,6 +187,7 @@ Turn order is **not** checked (the frontend enforces it); otherwise one failed s
     {
       "gameid": "e35f5f93-51f7-4854-af72-fccc6f13bb55",
       "playerid": "5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90",
+      "playerName": "Player 1",
       "symbol": "X",
       "location": 4,
       "datesave": "2021-11-11 01:00:00"
@@ -255,5 +258,5 @@ The whole collection is one file: `postman/tictactoe.postman_collection.json` (C
 2. The collection variable `baseUrl` is `http://localhost:8081/api/v1`. Change it if your port differs.
 3. Start the service, then run the collection with the **Collection Runner** in order.
 
-`2. Save a move` creates fresh UUIDs on every run, which the later folders use. The 28 requests
+`2. Save a move` creates fresh UUIDs on every run, which the later folders use. The 34 requests
 cover every endpoint, every 400/404/415 case and the CORS behaviour, and each request has tests.
