@@ -94,7 +94,10 @@ Nothing machine-specific is hard-coded in Java. Every setting is read once at st
 | Allowed CORS origins (comma-separated) | `tictactoe.cors.allowed-origins` | `TICTACTOE_CORS_ALLOWED_ORIGINS` | `cors.allowed-origins` | none |
 
 `${name}` in a value is replaced by the system property or environment variable of that name.
-`web.xml` ships with `http://localhost:8080,http://127.0.0.1:5500` as the approved frontend origins.
+`web.xml` ships with `http://localhost:8080,http://127.0.0.1:5500` as the approved frontend origins,
+and puts the records in the Payara Server domain folder:
+`${user.home}/payara-5.2022.3 (1)/payara-5.2022.3/payara5/glassfish/domains/domain1/records`.
+Change `records.path` in `web.xml` if Payara is installed somewhere else.
 
 Example: use another records folder without changing any file (PowerShell):
 
