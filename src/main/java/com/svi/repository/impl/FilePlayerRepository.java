@@ -11,7 +11,6 @@ import javax.inject.Inject;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.locks.ReentrantLock;
 
 @ApplicationScoped
 public class FilePlayerRepository implements PlayerRepository {
@@ -28,28 +27,19 @@ public class FilePlayerRepository implements PlayerRepository {
 
     @Override
     public List<String> findGameIds(String playerId) {
-        ReentrantLock lock = LockUtils.lockFor(AppConstants.PLAYER_LOCK_PREFIX + playerId);
-        lock.lock();
-        try {
+        return LockUtils.withLock(AppConstants.PLAYER_LOCK_PREFIX + playerId, () -> {
             List<String> gameIds = new ArrayList<>();
             for (String line : FileUtils.readLines(fileOf(playerId))) {
                 gameIds.add(line.trim());
             }
             return gameIds;
-        } finally {
-            lock.unlock();
-        }
+        });
     }
 
     @Override
     public void addGameId(String playerId, String gameId) {
-        ReentrantLock lock = LockUtils.lockFor(AppConstants.PLAYER_LOCK_PREFIX + playerId);
-        lock.lock();
-        try {
-            FileUtils.appendLine(fileOf(playerId), gameId);
-        } finally {
-            lock.unlock();
-        }
+        LockUtils.runWithLock(AppConstants.PLAYER_LOCK_PREFIX + playerId,
+                () -> FileUtils.appendLine(fileOf(playerId), gameId));
     }
 
     private Path fileOf(String playerId) {

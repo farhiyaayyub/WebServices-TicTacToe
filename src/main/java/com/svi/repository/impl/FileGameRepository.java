@@ -15,7 +15,6 @@ import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.locks.ReentrantLock;
 
 @ApplicationScoped
 public class FileGameRepository implements GameRepository {
@@ -32,28 +31,19 @@ public class FileGameRepository implements GameRepository {
 
     @Override
     public List<Move> findByGameId(String gameId) {
-        ReentrantLock lock = LockUtils.lockFor(AppConstants.GAME_LOCK_PREFIX + gameId);
-        lock.lock();
-        try {
+        return LockUtils.withLock(AppConstants.GAME_LOCK_PREFIX + gameId, () -> {
             List<Move> moves = new ArrayList<>();
             for (String line : FileUtils.readLines(fileOf(gameId))) {
                 moves.add(toMove(line));
             }
             return moves;
-        } finally {
-            lock.unlock();
-        }
+        });
     }
 
     @Override
     public void save(Move move) {
-        ReentrantLock lock = LockUtils.lockFor(AppConstants.GAME_LOCK_PREFIX + move.getGameId());
-        lock.lock();
-        try {
-            FileUtils.appendLine(fileOf(move.getGameId()), toLine(move));
-        } finally {
-            lock.unlock();
-        }
+        LockUtils.runWithLock(AppConstants.GAME_LOCK_PREFIX + move.getGameId(),
+                () -> FileUtils.appendLine(fileOf(move.getGameId()), toLine(move)));
     }
 
     private Path fileOf(String gameId) {

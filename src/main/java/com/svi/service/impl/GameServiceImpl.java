@@ -21,7 +21,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.locks.ReentrantLock;
 
 @ApplicationScoped
 public class GameServiceImpl implements GameService {
@@ -45,15 +44,11 @@ public class GameServiceImpl implements GameService {
     public MessageResponse saveMove(SaveMoveRequest request) {
         Move move = moveMapper.toMove(request);
 
-        ReentrantLock gameLock = LockUtils.lockFor(AppConstants.GAME_LOCK_PREFIX + move.getGameId());
-        gameLock.lock();
-        try {
+        LockUtils.runWithLock(AppConstants.GAME_LOCK_PREFIX + move.getGameId(), () -> {
             ensureCellIsFree(move);
             addGameToPlayer(move.getPlayerId(), move.getGameId());
             gameRepository.save(move);
-        } finally {
-            gameLock.unlock();
-        }
+        });
         return new MessageResponse(ResponseMessage.RECORD_SAVED.getMessage());
     }
 
@@ -73,15 +68,11 @@ public class GameServiceImpl implements GameService {
     }
 
     private void addGameToPlayer(String playerId, String gameId) {
-        ReentrantLock playerLock = LockUtils.lockFor(AppConstants.PLAYER_LOCK_PREFIX + playerId);
-        playerLock.lock();
-        try {
+        LockUtils.runWithLock(AppConstants.PLAYER_LOCK_PREFIX + playerId, () -> {
             if (!findGameIdsOrEmpty(playerId).contains(gameId)) {
                 playerRepository.addGameId(playerId, gameId);
             }
-        } finally {
-            playerLock.unlock();
-        }
+        });
     }
 
     private List<Move> findMovesOrEmpty(String gameId) {

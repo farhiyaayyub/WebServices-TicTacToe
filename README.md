@@ -250,6 +250,10 @@ Each record file has its own lock. Checking "is this cell free?" and appending t
 the same game lock, so two simultaneous moves can never take the same cell, and a game ID is never
 written twice to a player file.
 
+A lock lives only while it is in use: `LockUtils` counts the threads holding or waiting for each lock
+and removes it from memory when the count drops to zero, so the lock map does not grow with every
+game and player ever saved.
+
 ## Postman
 
 The whole collection is one file: `postman/tictactoe.postman_collection.json` (Collection v2.1).
