@@ -21,7 +21,6 @@ import java.util.UUID;
 
 @RequestScoped
 @Path(ApiPaths.GAMES)
-@Produces(MediaType.APPLICATION_JSON)
 public class GameController {
     private final GameService gameService;
 
@@ -37,12 +36,14 @@ public class GameController {
     @POST
     @Path(ApiPaths.SAVE)
     @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
     public MessageResponse saveMove(@NotNull @Valid SaveMoveRequest request) {
         return gameService.saveMove(request);
     }
 
     @GET
     @Path(ApiPaths.GAME_ID_PATH)
+    @Produces(MediaType.APPLICATION_JSON)
     public GameMovesResponse getGameMoves(@PathParam(ApiPaths.GAME_ID) UUID gameId) {
         return gameService.getGameMoves(gameId);
     }

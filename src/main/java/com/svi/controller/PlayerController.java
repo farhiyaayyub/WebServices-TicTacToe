@@ -18,7 +18,6 @@ import java.util.UUID;
 
 @RequestScoped
 @Path(ApiPaths.PLAYERS)
-@Produces(MediaType.APPLICATION_JSON)
 public class PlayerController {
     private final PlayerService playerService;
 
@@ -33,6 +32,7 @@ public class PlayerController {
 
     @GET
     @Path(ApiPaths.PLAYER_GAMES_PATH)
+    @Produces(MediaType.APPLICATION_JSON)
     public PlayerGamesResponse getPlayerGames(
             @PathParam(ApiPaths.PLAYER_ID) UUID playerId,
             @QueryParam(ApiPaths.PAGE) @Min(AppConstants.MIN_PAGE_VALUE) Integer page,

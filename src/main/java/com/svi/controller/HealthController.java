@@ -12,9 +12,9 @@ import javax.ws.rs.core.MediaType;
 
 @RequestScoped
 @Path(ApiPaths.HEALTH)
-@Produces(MediaType.APPLICATION_JSON)
 public class HealthController {
     @GET
+    @Produces(MediaType.APPLICATION_JSON)
     public MessageResponse health() {
         return new MessageResponse(ResponseMessage.OK.getMessage());
     }
