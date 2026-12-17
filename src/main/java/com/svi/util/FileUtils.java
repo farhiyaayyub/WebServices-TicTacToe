@@ -26,6 +26,17 @@ public final class FileUtils {
         }
     }
 
+    public static List<String> readLinesIfExists(Path file) {
+        if (!Files.exists(file)) {
+            return Collections.emptyList();
+        }
+        try {
+            return readLines(file);
+        } catch (RecordNotFoundException e) {
+            return Collections.emptyList();
+        }
+    }
+
     public static List<String> readLines(Path file) {
         List<String> lines;
         try {

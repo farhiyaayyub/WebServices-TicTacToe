@@ -258,6 +258,110 @@
           }
         },
         {
+          "name": "Same gameid and playerid -> 400",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('sameId', pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{sameId}}\",\n  \"playerid\": \"{{sameId}}\",\n  \"playerName\": \"Player 1\",\n  \"symbol\": \"X\",\n  \"location\": 0,\n  \"datesave\": \"2021-11-11 01:00:30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "gameid already used by a player -> 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{playerXId}}\",\n  \"playerid\": \"{{$guid}}\",\n  \"playerName\": \"Player 1\",\n  \"symbol\": \"X\",\n  \"location\": 0,\n  \"datesave\": \"2021-11-11 01:00:30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "playerid already used by a game -> 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/games/save",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "games",
+                "save"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gameid\": \"{{$guid}}\",\n  \"playerid\": \"{{gameId}}\",\n  \"playerName\": \"Player 1\",\n  \"symbol\": \"X\",\n  \"location\": 0,\n  \"datesave\": \"2021-11-11 01:00:30\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
           "name": "Missing body -> 400",
           "request": {
             "method": "POST",
@@ -1060,6 +1164,43 @@
           ]
         },
         {
+          "name": "playerid is a gameid -> 404",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/players/{{gameId}}/games",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "players",
+                "{{gameId}}",
+                "games"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('404 Record not found.', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "    pm.expect(pm.response.json().msg).to.eql('Record not found.');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "playerid is not a UUID -> 404",
           "request": {
             "method": "GET",
@@ -1169,6 +1310,42 @@
               "path": [
                 "games",
                 "{{unknownId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('404 Record not found.', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "    pm.expect(pm.response.json().msg).to.eql('Record not found.');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "gameid is a playerid -> 404",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/games/{{playerXId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "games",
+                "{{playerXId}}"
               ]
             }
           },
@@ -1339,6 +1516,10 @@
     },
     {
       "key": "playerOId",
+      "value": ""
+    },
+    {
+      "key": "sameId",
       "value": ""
     },
     {

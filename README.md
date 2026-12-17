@@ -33,7 +33,7 @@ move to flat files and returns a player's game history.
     │   │   └── impl      FileGameRepository, FilePlayerRepository (flat-file I/O only)
     │   ├── service       GameService, PlayerService
     │   │   └── impl      GameServiceImpl, PlayerServiceImpl (business logic)
-    │   ├── util          DateUtils, FileUtils, LockUtils, ResponseUtils
+    │   ├── util          DateUtils, FileUtils, LockUtils, RecordUtils, ResponseUtils
     │   └── validation    @ValidDateTime + its validator (real date, yyyy-MM-dd HH:mm:ss)
     └── webapp/
         ├── WEB-INF/web.xml   default configuration (records folder, CORS origins)
@@ -138,6 +138,15 @@ e35f5f93-51f7-4854-af72-fccc6f13bb55
 | location   | number | 0–8 (cells numbered left to right, top to bottom, starting at 0) |
 | datesave   | text   | exactly `yyyy-MM-dd HH:mm:ss`, must be a real date |
 
+Game files and player files share the `records` folder and are both named `<id>.txt`, so one ID
+can never be both a game and a player:
+
+- `gameid` and `playerid` of a move must be different.
+- A `gameid` that already names a player file, or a `playerid` that already names a game file, is
+  refused with 400. The kind of an existing file is read from its first line (a bare UUID means a
+  player file).
+- Reading a player file as a game, or a game file as a player, gives 404.
+
 ## Endpoints
 
 Every response is JSON and has a `msg` field.
@@ -173,7 +182,7 @@ Headers: `Content-Type: application/json`, `Accept: application/json`
 | Code | Body | When |
 |------|------|------|
 | 200 | `{"msg":"Record saved."}` | saved |
-| 400 | `{"msg":"Record could not be saved."}` | body missing or not JSON, field missing, bad UUID, bad playerName, symbol not X/O, location not 0–8, bad date, **cell already taken in that game** |
+| 400 | `{"msg":"Record could not be saved."}` | body missing or not JSON, field missing, bad UUID, bad playerName, symbol not X/O, location not 0–8, bad date, **cell already taken in that game**, `gameid` equal to `playerid`, `gameid` already used by a player, `playerid` already used by a game |
 | 415 | `{"msg":"Unsupported media type. Use application/json."}` | `Content-Type` is not `application/json` |
 | 500 | `{"msg":"The server ran into an unexpected exception."}` | e.g. a file could not be written |
 
@@ -200,7 +209,7 @@ Turn order is **not** checked (the frontend enforces it); otherwise one failed s
 | Code | Body | When |
 |------|------|------|
 | 200 | as above | game file found |
-| 404 | `{"msg":"Record not found."}` | no such game file, or `gameid` is not a UUID |
+| 404 | `{"msg":"Record not found."}` | no such game file, `gameid` is not a UUID, or the ID belongs to a player |
 | 500 | `{"msg":"The server ran into an unexpected exception."}` | unexpected error |
 
 ### GET /api/v1/players/{playerid}/games
@@ -226,7 +235,7 @@ GET /api/v1/players/5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90/games?page=1&size=10
 |------|------|------|
 | 200 | as above | player file found (a page past the end gives an empty `list`) |
 | 400 | `{"msg":"Record could not be saved."}` | `page` or `size` is less than 1 |
-| 404 | `{"msg":"Record not found."}` | no such player file, `playerid` is not a UUID, or `page`/`size` is not a number |
+| 404 | `{"msg":"Record not found."}` | no such player file, `playerid` is not a UUID, the ID belongs to a game, or `page`/`size` is not a number |
 | 500 | `{"msg":"The server ran into an unexpected exception."}` | unexpected error |
 
 ### Other errors
@@ -246,9 +255,11 @@ Only the configured origins (see [Configuration](#configuration)) get CORS heade
 
 ## Thread safety
 
-Each record file has its own lock. Checking "is this cell free?" and appending the move happen under
-the same game lock, so two simultaneous moves can never take the same cell, and a game ID is never
-written twice to a player file.
+Each record file has its own lock, keyed by the file's ID (`LockUtils`). A save takes the locks of
+both its game file and its player file, always in sorted order so two requests can never wait for
+each other forever. Checking the IDs, checking "is this cell free?" and appending happen under those
+locks, so two simultaneous moves can never take the same cell, a game ID is never written twice to
+a player file, and a game and a player can never end up in the same file.
 
 A lock lives only while it is in use: `LockUtils` counts the threads holding or waiting for each lock
 and removes it from memory when the count drops to zero, so the lock map does not grow with every
@@ -262,5 +273,5 @@ The whole collection is one file: `postman/tictactoe.postman_collection.json` (C
 2. The collection variable `baseUrl` is `http://localhost:8081/api/v1`. Change it if your port differs.
 3. Start the service, then run the collection with the **Collection Runner** in order.
 
-`2. Save a move` creates fresh UUIDs on every run, which the later folders use. The 34 requests
+`2. Save a move` creates fresh UUIDs on every run, which the later folders use. The 39 requests
 cover every endpoint, every 400/404/415 case and the CORS behaviour, and each request has tests.

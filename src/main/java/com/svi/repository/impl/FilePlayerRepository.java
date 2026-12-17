@@ -2,9 +2,11 @@ package com.svi.repository.impl;
 
 import com.svi.config.AppConfig;
 import com.svi.constant.AppConstants;
+import com.svi.exception.RecordNotFoundException;
 import com.svi.repository.PlayerRepository;
 import com.svi.util.FileUtils;
 import com.svi.util.LockUtils;
+import com.svi.util.RecordUtils;
 
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
@@ -27,9 +29,13 @@ public class FilePlayerRepository implements PlayerRepository {
 
     @Override
     public List<String> findGameIds(String playerId) {
-        return LockUtils.withLock(AppConstants.PLAYER_LOCK_PREFIX + playerId, () -> {
+        return LockUtils.withLock(playerId, () -> {
+            List<String> lines = FileUtils.readLines(fileOf(playerId));
+            if (RecordUtils.isGameFile(lines)) {
+                throw new RecordNotFoundException(playerId + " is a game, not a player.");
+            }
             List<String> gameIds = new ArrayList<>();
-            for (String line : FileUtils.readLines(fileOf(playerId))) {
+            for (String line : lines) {
                 gameIds.add(line.trim());
             }
             return gameIds;
@@ -37,9 +43,14 @@ public class FilePlayerRepository implements PlayerRepository {
     }
 
     @Override
+    public boolean exists(String playerId) {
+        return LockUtils.withLock(playerId,
+                () -> RecordUtils.isPlayerFile(FileUtils.readLinesIfExists(fileOf(playerId))));
+    }
+
+    @Override
     public void addGameId(String playerId, String gameId) {
-        LockUtils.runWithLock(AppConstants.PLAYER_LOCK_PREFIX + playerId,
-                () -> FileUtils.appendLine(fileOf(playerId), gameId));
+        LockUtils.runWithLock(playerId, () -> FileUtils.appendLine(fileOf(playerId), gameId));
     }
 
     private Path fileOf(String playerId) {

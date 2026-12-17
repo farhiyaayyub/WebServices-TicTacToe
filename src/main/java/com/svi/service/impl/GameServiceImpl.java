@@ -1,6 +1,5 @@
 package com.svi.service.impl;
 
-import com.svi.constant.AppConstants;
 import com.svi.dto.request.SaveMoveRequest;
 import com.svi.dto.response.GameMovesResponse;
 import com.svi.dto.response.MessageResponse;
@@ -17,6 +16,7 @@ import com.svi.util.LockUtils;
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
@@ -43,10 +43,16 @@ public class GameServiceImpl implements GameService {
     @Override
     public MessageResponse saveMove(SaveMoveRequest request) {
         Move move = moveMapper.toMove(request);
+        String gameId = move.getGameId();
+        String playerId = move.getPlayerId();
+        if (gameId.equals(playerId)) {
+            throw new InvalidRecordException("gameid and playerid must be different.");
+        }
 
-        LockUtils.runWithLock(AppConstants.GAME_LOCK_PREFIX + move.getGameId(), () -> {
+        LockUtils.runWithLocks(Arrays.asList(gameId, playerId), () -> {
+            ensureIdsKeepTheirKind(gameId, playerId);
             ensureCellIsFree(move);
-            addGameToPlayer(move.getPlayerId(), move.getGameId());
+            addGameToPlayer(playerId, gameId);
             gameRepository.save(move);
         });
         return new MessageResponse(ResponseMessage.RECORD_SAVED.getMessage());
@@ -59,6 +65,19 @@ public class GameServiceImpl implements GameService {
         return moveMapper.toGameMovesResponse(moves, ResponseMessage.RECORDS_FOUND.getMessage());
     }
 
+    /**
+     * Game files and player files live in the same folder and are named after their id, so an id
+     * that already names one kind of file must never be written as the other kind.
+     */
+    private void ensureIdsKeepTheirKind(String gameId, String playerId) {
+        if (playerRepository.exists(gameId)) {
+            throw new InvalidRecordException("gameid " + gameId + " is already used by a player.");
+        }
+        if (gameRepository.exists(playerId)) {
+            throw new InvalidRecordException("playerid " + playerId + " is already used by a game.");
+        }
+    }
+
     private void ensureCellIsFree(Move move) {
         for (Move existing : findMovesOrEmpty(move.getGameId())) {
             if (existing.getLocation() == move.getLocation()) {
@@ -68,11 +87,9 @@ public class GameServiceImpl implements GameService {
     }
 
     private void addGameToPlayer(String playerId, String gameId) {
-        LockUtils.runWithLock(AppConstants.PLAYER_LOCK_PREFIX + playerId, () -> {
-            if (!findGameIdsOrEmpty(playerId).contains(gameId)) {
-                playerRepository.addGameId(playerId, gameId);
-            }
-        });
+        if (!findGameIdsOrEmpty(playerId).contains(gameId)) {
+            playerRepository.addGameId(playerId, gameId);
+        }
     }
 
     private List<Move> findMovesOrEmpty(String gameId) {

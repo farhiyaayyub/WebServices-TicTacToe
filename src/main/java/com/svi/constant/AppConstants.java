@@ -31,9 +31,6 @@ public final class AppConstants {
     public static final int DEFAULT_PAGE = 1;
     public static final int DEFAULT_SIZE = 10;
 
-    public static final String GAME_LOCK_PREFIX = "game:";
-    public static final String PLAYER_LOCK_PREFIX = "player:";
-
     public static final String CORS_ALLOWED_METHODS = "GET, POST, OPTIONS";
     public static final String CORS_ALLOWED_HEADERS = "Content-Type, Accept";
     public static final String HEADER_ORIGIN = "Origin";
